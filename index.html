@@ -1,13 +1,141 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AI Prompt Vault — Offline Manager</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    
-<script type="module" src="script.js"></script>
-</body>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+
+    <div class="app-container">
+      <header class="topbar">
+        <div>
+          <h1>AI Prompt <span>Vault</span></h1>
+          <p>Save, organize, and copy your best AI prompts offline.</p>
+        </div>
+        <div class="header-actions">
+          <button
+            class="btn secondary"
+            id="exportBtn"
+            title="Export prompts as JSON"
+          >
+            Export
+          </button>
+          <label
+            class="btn secondary file-btn"
+            title="Import prompts from JSON"
+          >
+            Import
+            <input type="file" id="importInput" accept=".json" hidden />
+          </label>
+          <button class="btn primary" id="addPromptBtn">+ New Prompt</button>
+        </div>
+      </header>
+
+      <!-- Search & Filter Bar -->
+      <section class="controls">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search prompts by title, text, or tag..."
+          autocomplete="off"
+        />
+        <div class="filter-pills" id="filterPills">
+          <button class="pill active" data-category="All">All</button>
+          <button class="pill" data-category="Coding">Coding</button>
+          <button class="pill" data-category="Study">Study</button>
+          <button class="pill" data-category="Content">Content</button>
+          <button class="pill" data-category="Design">Design</button>
+          <button class="pill" data-category="General">General</button>
+        </div>
+      </section>
+
+      <!-- Stats Row -->
+      <div class="stats-bar">
+        <span id="promptCount">0 prompts</span>
+        <span class="storage-note">Stored locally in your browser</span>
+      </div>
+
+      <!-- Prompt Grid -->
+      <main class="prompt-grid" id="promptGrid"></main>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="emptyState" hidden>
+        <h3>No prompts found</h3>
+        <p>
+          Try a different search or click <strong>+ New Prompt</strong> to add
+          one.
+        </p>
+      </div>
+    </div>
+
+    <!-- Add / Edit Modal -->
+    <div class="modal-overlay" id="modalOverlay" hidden>
+      <div class="modal">
+        <div class="modal-header">
+          <h2 id="modalTitle">New Prompt</h2>
+          <button class="close-btn" id="closeModalBtn">&times;</button>
+        </div>
+        <form id="promptForm">
+          <input type="hidden" id="editId" />
+
+          <div class="form-group">
+            <label for="titleInput">Title</label>
+            <input
+              type="text"
+              id="titleInput"
+              placeholder="e.g., React Bug Explainer"
+              required
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="categoryInput">Category</label>
+              <select id="categoryInput">
+                <option value="Coding">Coding</option>
+                <option value="Study">Study</option>
+                <option value="Content">Content</option>
+                <option value="Design">Design</option>
+                <option value="General">General</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="tagInput">Tag (optional)</label>
+              <input
+                type="text"
+                id="tagInput"
+                placeholder="e.g., javascript, reel"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="contentInput">Prompt Text</label>
+            <textarea
+              id="contentInput"
+              rows="6"
+              placeholder="Write or paste your AI prompt here..."
+              required
+            ></textarea>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn secondary" id="cancelBtn">
+              Cancel
+            </button>
+            <button type="submit" class="btn primary" id="saveBtn">
+              Save Prompt
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast" id="toast">Copied to clipboard!</div>
+    <script type="module" src="script.js"></script>
+  </body>
 </html>
